@@ -1,0 +1,19 @@
+import { HttpClient } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { environment } from "src/environments/environment";
+
+
+@Injectable({
+    providedIn:'root'
+})
+export class ParamService{
+
+    base_url=environment.BASE_URL
+    constructor( private http:HttpClient){}
+
+fetchdata(params:string){
+    return this.http.get(this.base_url+params)
+
+}
+
+}
